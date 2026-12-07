@@ -14,6 +14,7 @@ import {
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
+import {isDeliveryMethodSubmission} from '~/lib/delivery-method';
 import {CUSTOMER_MENU_QUERY} from '~/graphql/customer-account/CustomerMenuQuery';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
@@ -35,9 +36,15 @@ export type RootLoader = typeof loader;
  */
 export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
+  formData,
   currentUrl,
   nextUrl,
 }) => {
+  // Choosing Pickup / Ship changes nothing the root renders (the tiles keep
+  // their own state — see ~/lib/delivery-method), so don't re-fetch the header,
+  // footer, customer and cart for it.
+  if (isDeliveryMethodSubmission(formData)) return false;
+
   // revalidate when a mutation is performed e.g add to cart, login...
   if (formMethod && formMethod !== 'GET') return true;
 

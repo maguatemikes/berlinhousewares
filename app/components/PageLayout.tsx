@@ -9,6 +9,7 @@ import {Aside, useAside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
 import {Header, HeaderMenu, type NavDepartment} from '~/components/Header';
 import {CartMain} from '~/components/CartMain';
+import {DeliveryMethodSync} from '~/lib/delivery-method';
 import {SEARCH_ENDPOINT} from '~/components/SearchFormPredictive';
 import {PredictiveResults, SearchGlyph} from '~/components/PredictiveResults';
 import {MicButton, useVoiceSearch} from '~/components/VoiceSearch';
@@ -40,6 +41,8 @@ export function PageLayout({
 }: PageLayoutProps) {
   return (
     <Aside.Provider>
+      {/* Saves the Pickup / Ship choice — one save at a time, no page reload. */}
+      <DeliveryMethodSync />
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside

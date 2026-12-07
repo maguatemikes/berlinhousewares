@@ -3,7 +3,6 @@ import {
   Await,
   Link,
   redirect,
-  useFetchers,
   useLoaderData,
   useRevalidator,
   useRouteLoaderData,
@@ -18,8 +17,13 @@ import {
   getAdjacentAndFirstAvailableVariants,
   useSelectedOptionInUrlParam,
   Money,
-  CartForm,
 } from '@shopify/hydrogen';
+import {
+  DELIVERY_METHOD_ATTRIBUTE,
+  pickDeliveryMethod,
+  useDeliveryMethod,
+  type DeliveryMethod,
+} from '~/lib/delivery-method';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 import type {RelatedProductFragment} from 'storefrontapi.generated';
 import {ProductPrice} from '~/components/ProductPrice';
@@ -349,6 +353,32 @@ export default function Product() {
               />
             </div>
 
+            {/* Fulfillment + custom/service micro-copy (Farmers-Market model) */}
+            <div className="mt-5 space-y-3">
+              <p className="flex items-start gap-2 text-sm font-semibold text-ink">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-brand-700"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4 4 10-10" />
+                </svg>
+                Available for shipping, local delivery, or pickup at 41 Clementon
+                Rd (Berlin, NJ)
+              </p>
+              <p className="text-sm text-muted">
+                Need a custom size, personalized finish, or local installation?{' '}
+                <span className="font-semibold text-ink">
+                  Message the seller before ordering.
+                </span>
+              </p>
+            </div>
+
             <TrustLine />
 
             <div className="mt-10 border-t border-black/10">
@@ -498,12 +528,12 @@ function TrustLine() {
 }
 
 /**
- * PDP fulfillment selector — the SAME two tiles and action the cart uses
- * (`CartDeliveryOptions`): clicking Pickup / Ship fires `CustomSetDeliveryMethod`
- * on the /cart route, which sets the checkout delivery preference and mirrors it
- * to the `delivery_method` cart attribute. Works without a line item (operates on
- * the cart itself). Highlight is optimistic (pending fetcher) and settles to the
- * saved cart attribute. No outer bordered wrapper on the PDP.
+ * PDP fulfillment selector — the SAME two tiles and save the cart uses
+ * (`CartDeliveryOptions`): tapping Pickup / Ship sets the checkout delivery
+ * preference and mirrors it to the `delivery_method` cart attribute. Works
+ * without a line item (operates on the cart itself). The highlight and the save
+ * are shared with the cart drawer through `~/lib/delivery-method`, so the two
+ * never disagree. No outer bordered wrapper on the PDP.
  */
 function PdpDeliveryOptions({
   selectedVariant,
@@ -521,13 +551,6 @@ function PdpDeliveryOptions({
   const root = useRouteLoaderData('root') as
     | {cart?: Promise<{attributes?: Array<{key: string; value: string}>} | null>}
     | undefined;
-  const pending = usePendingDeliveryMethod();
-  // Local optimistic choice — set the instant a tile is clicked so the highlight
-  // flips immediately and NEVER reverts while the cart write + root revalidation
-  // settle in the background (the CartForm still persists it). It wins over the
-  // in-flight fetcher and the saved attribute, and survives the Await re-suspend
-  // because this component stays mounted across it.
-  const [choice, setChoice] = useState<string | null>(null);
 
   // Real per-variant pickup availability from Shopify `storeAvailability`.
   // When the Storefront returns no nodes at all (e.g. local Mock.shop, which
@@ -544,11 +567,7 @@ function PdpDeliveryOptions({
   };
 
   const tiles = (saved: string | null) => (
-    <PdpDeliveryTiles
-      active={choice ?? pending ?? saved}
-      onPick={setChoice}
-      pickup={pickup}
-    />
+    <PdpDeliveryTiles saved={saved} pickup={pickup} />
   );
 
   return (
@@ -558,8 +577,9 @@ function PdpDeliveryOptions({
         <Await resolve={root?.cart} errorElement={tiles(null)}>
           {(cart) =>
             tiles(
-              cart?.attributes?.find((a) => a.key === 'delivery_method')
-                ?.value ?? null,
+              cart?.attributes?.find(
+                (a) => a.key === DELIVERY_METHOD_ATTRIBUTE,
+              )?.value ?? null,
             )
           }
         </Await>
@@ -592,18 +612,19 @@ function PdpDeliveryOptions({
 }
 
 function PdpDeliveryTiles({
-  active,
-  onPick,
+  saved,
   pickup,
 }: {
-  active: string | null;
-  onPick: (method: string) => void;
+  /** The `delivery_method` attribute on the loaded cart, if any. */
+  saved: string | null;
   pickup: {
     available: boolean;
     locationName: string | null;
     time: string | null;
   };
 }) {
+  // Highlights the instant a tile is tapped (here or in the cart drawer).
+  const active = useDeliveryMethod(saved);
   const ICON = {
     viewBox: '0 0 24 24',
     fill: 'none',
@@ -625,7 +646,6 @@ function PdpDeliveryTiles({
             : 'Not available nearby'
         }
         active={active === 'PICK_UP'}
-        onPick={onPick}
         disabled={!pickup.available}
         icon={
           <svg {...ICON}>
@@ -639,7 +659,6 @@ function PdpDeliveryTiles({
         label="Ship"
         sub="To your address"
         active={active === 'SHIPPING'}
-        onPick={onPick}
         icon={
           <svg {...ICON}>
             <path d="M1 4h15v12H1zM16 8h4l3 3v5h-7" />
@@ -658,19 +677,17 @@ function PdpDeliveryTile({
   sub,
   active,
   icon,
-  onPick,
   disabled = false,
 }: {
-  method: 'PICK_UP' | 'SHIPPING';
+  method: DeliveryMethod;
   label: string;
   sub: string;
   active: boolean;
   icon: React.ReactNode;
-  onPick: (method: string) => void;
   disabled?: boolean;
 }) {
   // Unavailable (e.g. no stock at a pickup location): render a non-interactive,
-  // muted tile — kept out of the CartForm so it can't be submitted/selected.
+  // muted tile that can't be selected.
   if (disabled) {
     return (
       <div
@@ -686,51 +703,25 @@ function PdpDeliveryTile({
     );
   }
   return (
-    <CartForm route="/cart" action="CustomSetDeliveryMethod" inputs={{method}}>
-      <button
-        type="submit"
-        onClick={() => onPick(method)}
-        aria-pressed={active}
-        className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${
-          active
-            ? 'border-brand-600 bg-mint'
-            : 'border-black/15 bg-white hover:border-black/25'
-        }`}
-      >
-        <span className={`shrink-0 ${active ? 'text-brand-700' : 'text-muted'}`}>
-          {icon}
-        </span>
-        <span className="flex min-w-0 flex-col">
-          <span className="text-sm font-bold text-ink">{label}</span>
-          <span className="truncate text-xs text-muted">{sub}</span>
-        </span>
-      </button>
-    </CartForm>
+    <button
+      type="button"
+      onClick={() => pickDeliveryMethod(method)}
+      aria-pressed={active}
+      className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${
+        active
+          ? 'border-brand-600 bg-mint'
+          : 'border-black/15 bg-white hover:border-black/25'
+      }`}
+    >
+      <span className={`shrink-0 ${active ? 'text-brand-700' : 'text-muted'}`}>
+        {icon}
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="text-sm font-bold text-ink">{label}</span>
+        <span className="truncate text-xs text-muted">{sub}</span>
+      </span>
+    </button>
   );
-}
-
-/** Delivery method of an in-flight CustomSetDeliveryMethod submit, so the
- *  clicked PDP tile highlights immediately (before the server responds). */
-function usePendingDeliveryMethod(): string | null {
-  const fetchers = useFetchers();
-  for (const f of fetchers) {
-    if (f.state === 'idle' || !f.formData) continue;
-    for (const value of f.formData.values()) {
-      if (
-        typeof value === 'string' &&
-        value.includes('CustomSetDeliveryMethod')
-      ) {
-        try {
-          const parsed = JSON.parse(value) as {inputs?: {method?: string}};
-          const m = parsed?.inputs?.method;
-          if (m) return String(m);
-        } catch {
-          // not the JSON payload — keep looking
-        }
-      }
-    }
-  }
-  return null;
 }
 
 function Accordion({

@@ -3,6 +3,10 @@ import type {Route} from './+types/cart';
 import type {CartQueryDataReturn} from '@shopify/hydrogen';
 import {CartForm} from '@shopify/hydrogen';
 import {CartMain} from '~/components/CartMain';
+import {
+  DELIVERY_METHOD_ACTION,
+  DELIVERY_METHOD_ATTRIBUTE,
+} from '~/lib/delivery-method';
 
 export const meta: Route.MetaFunction = () => {
   return [
@@ -26,6 +30,8 @@ export async function action({request, context}: Route.ActionArgs) {
 
   let status = 200;
   let result: CartQueryDataReturn;
+  // Only set by the Pickup / Ship save: the method Shopify actually stored.
+  let deliveryMethod: string | null = null;
 
   switch (action) {
     case CartForm.ACTIONS.LinesAdd:
@@ -86,19 +92,35 @@ export async function action({request, context}: Route.ActionArgs) {
       result = await cart.addDeliveryAddresses(inputs.addresses);
       break;
     }
-    case 'CustomSetDeliveryMethod': {
+    case DELIVERY_METHOD_ACTION: {
       // Set the checkout delivery *preference* (pre-fills the Ship/Pickup tab at
       // Shopify's hosted checkout) AND mirror it to a cart attribute so the cart
       // UI can show the active choice — preferences aren't readable back.
+      // `deliveryMethod` in the response is what was really saved (null on any
+      // failure), so the tiles never show a choice Shopify didn't store.
       const method = String(inputs.method ?? '');
-      if (method === 'PICK_UP' || method === 'SHIPPING') {
-        await cart.updateBuyerIdentity({
+      if (method !== 'PICK_UP' && method !== 'SHIPPING') {
+        return data({deliveryMethod: null}, {status: 400});
+      }
+      try {
+        result = await cart.updateBuyerIdentity({
           preferences: {delivery: {deliveryMethod: [method]}},
         });
+        if (!hasCartErrors(result)) {
+          // Pass the id on: when the first call just created the cart, its
+          // cookie isn't set yet on this request.
+          result = await cart.updateAttributes(
+            [{key: DELIVERY_METHOD_ATTRIBUTE, value: method}],
+            {cartId: result.cart?.id},
+          );
+          if (!hasCartErrors(result)) deliveryMethod = method;
+        }
+      } catch (error) {
+        // A failed preference save must not take the page down — report it as
+        // "not saved" and let the tiles fall back.
+        console.error(error);
+        return data({deliveryMethod: null}, {status: 200});
       }
-      result = await cart.updateAttributes([
-        {key: 'delivery_method', value: method},
-      ]);
       break;
     }
     default:
@@ -128,9 +150,15 @@ export async function action({request, context}: Route.ActionArgs) {
       analytics: {
         cartId,
       },
+      deliveryMethod,
     },
     {status, headers},
   );
+}
+
+/** True when a cart mutation came back with GraphQL or user errors. */
+function hasCartErrors(result: CartQueryDataReturn) {
+  return Boolean(result.errors?.length || result.userErrors?.length);
 }
 
 export async function loader({context}: Route.LoaderArgs) {
