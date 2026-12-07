@@ -307,7 +307,7 @@ export type SellerPage = {
 // The grid uses the `products(query:)` connection (reliable + fresh; `search`
 // lags its index badly right after bulk tag writes). ProductSortKeys: null =
 // default order, PRICE for the two price directions.
-const SELLER_SORT_MAP: Record<string, {sortKey: string | null; reverse: boolean}> =
+const SELLER_SORT_MAP: Record<string, {sortKey: 'PRICE' | null; reverse: boolean}> =
   {
     default: {sortKey: null, reverse: false},
     'price-asc': {sortKey: 'PRICE', reverse: false},

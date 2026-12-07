@@ -74,6 +74,9 @@ export default async function handleRequest(
       'https://cdn.shopify.com',
       'https://shopify.com',
       'https://www.googletagmanager.com',
+      // Google Maps embed (store location on the homepage).
+      'https://www.google.com',
+      'https://maps.google.com',
     ],
   });
 

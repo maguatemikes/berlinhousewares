@@ -89,11 +89,11 @@ export default function SearchPage() {
           <div className="flex flex-col gap-8 lg:flex-row">
           {/* Desktop sidebar */}
           <div className="hidden lg:block lg:w-60 lg:shrink-0">
-            <div className="sticky top-28 flex max-h-[calc(100vh-8rem)] flex-col">
+            <div className="sticky top-40 flex max-h-[calc(100vh-11rem)] flex-col">
               <p className="mb-5 shrink-0 text-sm font-bold uppercase tracking-wide text-ink">
                 Filters
               </p>
-              <div className="scrollbar-subtle min-h-0 flex-1 overflow-y-auto pr-4 pb-4">
+              <div className="scrollbar-subtle min-h-0 flex-1 -ml-1 overflow-y-auto pb-4 pl-1 pr-4">
                 <CollectionFilters facets={facets} />
               </div>
             </div>

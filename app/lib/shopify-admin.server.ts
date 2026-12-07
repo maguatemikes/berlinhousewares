@@ -211,9 +211,136 @@ export async function setProductSeller(
   if (errs?.length) throw new Error(JSON.stringify(errs));
 }
 
+/**
+ * Link a DoorDash delivery onto a Shopify order: writes a `custom.doordash_delivery`
+ * JSON metafield (id, tracking URL, status, fee) and appends an order note. This is
+ * the outbound half of the local-delivery flow — the saved delivery id is what later
+ * lets a DoorDash status webhook find the right order to mark fulfilled.
+ */
+export async function setOrderDoorDashDelivery(
+  env: AdminEnv,
+  orderId: string,
+  delivery: {
+    deliveryId: string;
+    trackingUrl: string;
+    status: string;
+    fee?: number;
+    supportReference?: string;
+  },
+): Promise<void> {
+  const value = JSON.stringify({
+    delivery_id: delivery.deliveryId,
+    tracking_url: delivery.trackingUrl,
+    status: delivery.status,
+    ...(delivery.fee != null ? {fee: delivery.fee} : {}),
+    ...(delivery.supportReference ? {support_reference: delivery.supportReference} : {}),
+    updated_at: new Date().toISOString(),
+  });
+
+  const data = await adminGraphQL<{
+    metafieldsSet: {userErrors: Array<{field: string[]; message: string}>};
+  }>(env, METAFIELDS_SET_ORDER, {
+    metafields: [
+      {
+        ownerId: orderId,
+        namespace: 'custom',
+        key: 'doordash_delivery',
+        type: 'json',
+        value,
+      },
+    ],
+  });
+  const errs = data.metafieldsSet.userErrors;
+  if (errs?.length) throw new Error(JSON.stringify(errs));
+}
+
+/**
+ * Mark an order fulfilled with a DoorDash tracking link — the standard, customer-
+ * facing way to surface the delivery. Fulfils every open fulfillment order on the
+ * order and attaches the tracking URL (company "DoorDash"). Set notifyCustomer to
+ * email the buyer the tracking link. This is the return-flow action, run when the
+ * DoorDash delivery reaches "delivered" (or at dispatch, if you prefer).
+ */
+export async function createFulfillmentWithTracking(
+  env: AdminEnv,
+  orderId: string,
+  tracking: {
+    trackingUrl: string;
+    trackingNumber?: string;
+    company?: string;
+    notifyCustomer?: boolean;
+  },
+): Promise<{fulfillmentId: string; status: string}> {
+  // 1. Find the order's open fulfillment orders (what we actually fulfil against).
+  const fo = await adminGraphQL<{
+    order: {
+      fulfillmentOrders: {
+        nodes: Array<{id: string; status: string}>;
+      };
+    } | null;
+  }>(env, FULFILLMENT_ORDERS_QUERY, {id: orderId});
+
+  const open = (fo.order?.fulfillmentOrders.nodes ?? []).filter(
+    (n) => n.status === 'OPEN' || n.status === 'IN_PROGRESS',
+  );
+  if (!open.length) {
+    throw new Error('No open fulfillment orders on this order (already fulfilled?)');
+  }
+
+  // 2. Create the fulfillment with the tracking info.
+  const data = await adminGraphQL<{
+    fulfillmentCreateV2: {
+      fulfillment: {id: string; status: string} | null;
+      userErrors: Array<{field: string[]; message: string}>;
+    };
+  }>(env, FULFILLMENT_CREATE, {
+    fulfillment: {
+      lineItemsByFulfillmentOrder: open.map((n) => ({fulfillmentOrderId: n.id})),
+      trackingInfo: {
+        company: tracking.company ?? 'DoorDash',
+        url: tracking.trackingUrl,
+        ...(tracking.trackingNumber ? {number: tracking.trackingNumber} : {}),
+      },
+      notifyCustomer: tracking.notifyCustomer ?? false,
+    },
+  });
+
+  const errs = data.fulfillmentCreateV2.userErrors;
+  if (errs?.length) throw new Error(JSON.stringify(errs));
+  const f = data.fulfillmentCreateV2.fulfillment;
+  if (!f) throw new Error('fulfillmentCreateV2 returned no fulfillment');
+  return {fulfillmentId: f.id, status: f.status};
+}
+
 // NOTE: these are Admin API operations — intentionally NOT tagged `#graphql`
 // so Hydrogen's Storefront codegen skips them (they'd fail Storefront-schema
 // validation). Responses are typed via the adminGraphQL<T> generic instead.
+const FULFILLMENT_ORDERS_QUERY = `
+  query OrderFulfillmentOrders($id: ID!) {
+    order(id: $id) {
+      fulfillmentOrders(first: 10) {
+        nodes { id status }
+      }
+    }
+  }
+`;
+
+const FULFILLMENT_CREATE = `
+  mutation CreateFulfillment($fulfillment: FulfillmentV2Input!) {
+    fulfillmentCreateV2(fulfillment: $fulfillment) {
+      fulfillment { id status trackingInfo { company number url } }
+      userErrors { field message }
+    }
+  }
+`;
+
+const METAFIELDS_SET_ORDER = `
+  mutation SetOrderDelivery($metafields: [MetafieldsSetInput!]!) {
+    metafieldsSet(metafields: $metafields) {
+      userErrors { field message }
+    }
+  }
+`;
 const METAOBJECT_BY_HANDLE = `
   query SellerByHandle($handle: MetaobjectHandleInput!) {
     metaobjectByHandle(handle: $handle) {

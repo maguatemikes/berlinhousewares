@@ -63,8 +63,10 @@ function buildNav(departments: ReadonlyArray<NavDepartment>): NavItem[] {
       to: '/collections/all',
       departments: departments.length ? [...departments] : undefined,
     },
-    {title: 'Sellers', to: '/sellers'},
-    {title: 'Consign', to: '/consign'},
+    {title: 'Custom & Handmade', to: '/handmade-crafts'},
+    {title: 'Local Services', to: '/local-home-services'},
+    {title: 'Meet the Makers', to: '/sellers'},
+    {title: 'Become a Seller', to: '/consign', accent: true},
   ];
 }
 
@@ -93,19 +95,9 @@ export function Header({header, departments, customer, cart}: HeaderProps) {
             </NavLink>
           </div>
 
-          {/* Center: desktop nav with mega menus */}
-          <nav
-            className="hidden items-stretch gap-6 lg:flex"
-            role="navigation"
-            aria-label="Primary"
-          >
-            {nav.map((item) => (
-              <NavTop key={item.title} item={item} />
-            ))}
-          </nav>
-
-          {/* Right: search + account + bag */}
+          {/* Right: Menu dropdown + search + account + bag */}
           <div className="flex items-center gap-2">
+            <PrimaryNavMenu nav={nav} />
             <SearchPill />
             <SearchToggle />
             <AccountToggle customer={customer} />
@@ -161,12 +153,12 @@ function AnnouncementBar() {
       }`}
     >
       <div className="ui-container flex h-8 items-center justify-center gap-2 text-center text-xs font-semibold tracking-wide">
-        <span>Free shipping on orders over $75</span>
+        <span>Free local pickup at the Berlin Farmers Market · 41 Clementon Rd</span>
         <span aria-hidden className="hidden opacity-60 sm:inline">
           •
         </span>
         <span className="hidden sm:inline">
-          Buy &amp; sell verified pre-loved streetwear
+          Local delivery &amp; nationwide shipping available
         </span>
       </div>
     </div>
@@ -355,7 +347,7 @@ function NavTop({item}: {item: NavItem}) {
         end
         prefetch="intent"
         className={({isActive}) =>
-          `relative flex items-center px-1 text-[15px] font-medium transition-colors ${
+          `relative flex items-center whitespace-nowrap px-1 text-[15px] font-medium transition-colors ${
             item.accent ? 'text-brand-600' : 'text-ink'
           } after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:bg-brand-500 after:transition-transform group-hover:after:scale-x-100 ${
             isActive ? 'after:scale-x-100' : ''
@@ -515,6 +507,80 @@ const mobileLinkClass =
 /* -------------------------------------------------------------------------- */
 /* Right-side controls                                                         */
 /* -------------------------------------------------------------------------- */
+/**
+ * Primary nav collapsed into a single dropdown, sitting beside the search bar.
+ * Lists the main site sections (Shop, Custom & Handmade, Local Services, Meet
+ * the Makers, Become a Seller); the accent item (Become a Seller) stays green.
+ */
+function PrimaryNavMenu({nav}: {nav: NavItem[]}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onPointer(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false);
+    }
+    document.addEventListener('mousedown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="relative hidden shrink-0 lg:block">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        className="flex h-10 items-center gap-1.5 rounded-2xl border-[0.5px] border-black/20 px-4 text-[15px] font-medium text-ink transition-colors hover:bg-mint"
+      >
+        Browse
+        <svg
+          viewBox="0 0 24 24"
+          className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="absolute left-0 top-full z-50 mt-2 w-56 rounded-2xl border border-black/10 bg-paper p-2 shadow-xl"
+        >
+          {nav.map((item) => (
+            <Link
+              key={item.title}
+              to={item.to}
+              prefetch="intent"
+              onClick={() => setOpen(false)}
+              className={`block rounded-xl px-3 py-2 text-sm transition-colors hover:bg-mint ${
+                item.accent ? 'font-semibold text-brand-700' : 'text-ink'
+              }`}
+            >
+              {item.title}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
  * Desktop header search — native Hydrogen predictive search (Storefront
  * `predictiveSearch`) with a branded flyout: suggested queries + live products

@@ -16,40 +16,32 @@ const PORTAL_REGISTER_URL =
  *  as FAQPage structured data (JSON-LD) for SEO rich results. */
 const FAQS = [
   {
-    q: 'Does Berlin Houseware sell new items too?',
-    a: 'Yes. Berlin Houseware is a curated marketplace for both new and verified pre-loved goods across every category — home, electronics, apparel, sporting goods and more — listed side by side. When you consign, your items appear right alongside our new collection, reaching buyers already shopping the store, not tucked away in a separate secondhand section.',
+    q: 'Who can sell on Berlin Houseware?',
+    a: 'We partner with Berlin Farmers Market vendors and independent businesses, crafters, and local service providers located within a 1-mile radius of 41 Clementon Rd, Berlin, NJ. If that’s you, you can list online with us.',
   },
   {
-    q: 'What can I consign?',
-    a: 'We accept quality items in good, working condition across every category — home and décor, electronics, apparel and accessories, sporting goods, and more. Designer, vintage, and gently used everyday pieces are all welcome. Every submission is inspected and authenticated before it goes live next to our new arrivals.',
+    q: 'Do I have to hand over my inventory upfront?',
+    a: 'No. You keep 100% of your stock at your own booth, shop, or workspace. You only bring an item to Berlin Houseware after it sells online and needs shipping or local delivery — nothing is stored off-site.',
   },
   {
-    q: 'Can I consign brand-new or unused items?',
-    a: 'Absolutely. Many of our consignors sell new, unused, or open-box items — duplicate gifts, wrong-size pieces, or overstock. New and pre-loved list together, so there’s no separate process; just note the condition when you submit an item in the seller portal.',
+    q: 'What happens when a buyer chooses local pickup?',
+    a: 'We notify you of the sale and send the buyer straight to your booth or shop during your open hours. It’s a chance to meet your customer face-to-face, build a relationship, and show off the rest of what you offer.',
   },
   {
-    q: 'How is my item priced?',
-    a: 'We price each item based on brand, condition, and current demand, benchmarked against comparable new and pre-loved listings so it sells without leaving money on the table. You can suggest an asking price in the seller portal, and we’ll confirm a fair market value before it’s listed.',
+    q: 'How does shipping and local delivery work?',
+    a: 'When an online order needs shipping or local delivery, bring the sold item to our hub at 41 Clementon Rd within the agreed window — typically 24–48 hours or during market operating days. Our team inspects, packs, and sends it for you.',
   },
   {
-    q: 'Are there any fees to consign?',
-    a: 'No listing fees, ever. There’s nothing to pay upfront — we only take a share once your item actually sells, and you keep up to 80% of the final sale price. Inspection, professional photography, pricing, and shipping are all included.',
+    q: 'What can I sell?',
+    a: 'Everyday housewares, handmade and custom pieces, surplus or new stock, and local home services — from installs and repairs to assembly and styling. New and pre-loved list side by side.',
   },
   {
-    q: 'How long does it take to sell?',
-    a: 'Most in-demand items sell within the first few weeks, though timing depends on category, price, and season. You can follow views and offers on every listing live in your seller dashboard, and we actively market standout pieces to the right buyers.',
+    q: 'Are there any fees, and how do I get paid?',
+    a: 'No upfront or listing fees — you only pay a share once an item actually sells online. Track every sale and cash out from your seller portal; see the payout tiers above for your share of each sale.',
   },
   {
-    q: 'When and how do I get paid?',
-    a: 'As soon as your item sells you can cash out to your bank or take store credit — paid fast, with no waiting on a payout cycle. Track every sale, payout, and your running balance any time in your seller dashboard.',
-  },
-  {
-    q: 'What if my item does not sell?',
-    a: 'After 60 days you can have unsold items returned to you free of charge, relist them at an adjusted price, or donate them to our sustainability partners so they stay out of landfill. The choice is always yours.',
-  },
-  {
-    q: 'How do I get started as a consignor?',
-    a: 'Create a free seller account in the consignor portal, add a few photos and details, and send your items in or drop them off. Our team reviews every submission within 48 hours — then we handle photography, pricing, listing, and shipping from there.',
+    q: 'How do I get started?',
+    a: 'Create a free seller account in the portal, add your items, and you’re live. Our team reviews every new seller within 48 hours — then online orders start routing to your booth, with shipping handled at our hub.',
   },
 ];
 
@@ -58,23 +50,23 @@ const FAQS = [
 const HOW_STEPS = [
   {
     n: '01',
-    t: 'Snap & send',
-    d: 'Create your seller account, add a few photos and details — or drop it off. That’s your part.',
+    t: 'Keep your inventory',
+    d: 'List your housewares, crafts, custom work, or services — and keep every item right at your own booth or shop.',
   },
   {
     n: '02',
-    t: 'We price & list',
-    d: 'We inspect, photograph, price it fairly, and put it in front of the right buyers.',
+    t: 'We bring the buyer',
+    d: 'An online order comes in. We run the storefront, the checkout, and the customer experience for you.',
   },
   {
     n: '03',
-    t: 'It sells',
-    d: 'Follow every sale live in your seller dashboard — no guesswork.',
+    t: 'Pickup or drop-off',
+    d: 'Buyer chose pickup? They come straight to your booth. Needs shipping or delivery? Drop it at our hub.',
   },
   {
     n: '04',
     t: 'Get paid',
-    d: 'Cash out or take store credit — paid fast, up to 80% of the sale.',
+    d: 'Follow every sale in your seller portal and cash out — fast, with no post-office lines.',
   },
 ];
 
@@ -114,43 +106,35 @@ const LOCATIONS: Array<{
  */
 const WHY_US = [
   {
-    t: 'Real marketing muscle',
-    d: 'We photograph every piece and actively promote it to buyers already shopping the store.',
+    t: 'Keep your inventory',
+    d: 'No upfront transfers or off-site storage — your stock stays at your booth or shop until it sells.',
   },
   {
-    t: 'Fully managed',
-    d: 'Inspection, pricing, listing, and shipping — all handled for you, start to finish.',
+    t: 'Foot traffic to your door',
+    d: 'Online pickup buyers are sent straight to you — meet them in person and upsell the rest of your range.',
   },
   {
-    t: 'A real team behind you',
-    d: 'Every submission is reviewed by our team within 48 hours — no guesswork, no bots.',
+    t: 'We handle shipping',
+    d: 'When an order needs shipping or local delivery, just drop it at our hub — we pack and send it for you.',
   },
   {
-    t: 'Sells year-round',
-    d: 'New and pre-loved list side by side, so demand never waits for a season.',
+    t: 'Reach beyond the market',
+    d: 'Your local booth gets a digital storefront, reaching online and nationwide buyers you’d never meet otherwise.',
   },
   {
-    t: 'A trusted name',
-    d: 'Every item is inspected and authenticated before it goes live next to our new arrivals.',
+    t: 'One simple portal',
+    d: 'List items, follow every sale, and cash out from a single seller dashboard.',
   },
   {
-    t: 'Effortless listing',
-    d: 'Snap, submit, and track everything from one simple seller portal.',
-  },
-  {
-    t: 'A growing community',
-    d: 'Join a marketplace of sellers reaching real buyers every day.',
-  },
-  {
-    t: 'Showcased beautifully',
-    d: 'Your pieces sit right alongside our new collection — never a hidden secondhand aisle.',
+    t: 'Built for the neighborhood',
+    d: 'Exclusively for Berlin Farmers Market vendors and shops within 1 mile of 41 Clementon Rd.',
   },
 ];
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Sell & Consign Online | Berlin Houseware — New & Pre-Loved';
+  const title = 'Sell at the Berlin Farmers Market | Berlin Houseware';
   const description =
-    'Consign with Berlin Houseware, the curated marketplace for new and verified pre-loved goods across every category. We photograph, price, list, and ship your items to buyers already shopping the store — earn up to 80% when they sell, with no listing fees.';
+    'Sell online and keep your inventory. Built for Berlin Farmers Market vendors and shops within 1 mile of 41 Clementon Rd — we send online buyers straight to your booth and handle the packing and shipping when an order needs it. No upfront transfers, no post-office lines.';
   const origin = siteOrigin(matches);
   const url = `${origin}/consign`;
   return [
@@ -159,7 +143,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     {
       name: 'keywords',
       content:
-        'sell online, online consignment, consignment store, sell my furniture, sell your stuff, how consignment works, new and pre-loved, Berlin Houseware',
+        'sell at Berlin Farmers Market, local sellers Berlin NJ, vendor booth online, sell crafts South Jersey, local pickup, drop-off shipping, Berlin Houseware',
     },
     ...socialMeta({title, description, url}),
     {
@@ -176,9 +160,9 @@ export const meta: Route.MetaFunction = ({matches}) => {
       'script:ld+json': {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: 'How consignment works at Berlin Houseware',
+        name: 'How selling works at Berlin Houseware',
         description:
-          'Sell your new or pre-loved items on Berlin Houseware in four steps — we handle photos, pricing, listing, and shipping.',
+          'Sell online while keeping your inventory at your Berlin Farmers Market booth — buyers pick up from you, or we handle shipping drop-offs. Four simple steps.',
         step: HOW_STEPS.map((s, i) => ({
           '@type': 'HowToStep',
           position: i + 1,
@@ -219,15 +203,15 @@ export default function Consign() {
               Create your seller account
             </h2>
             <p className="mt-4 max-w-md text-muted">
-              Consignors manage everything in our seller portal — submit items,
-              track what sells, and cash out. Create an account to get started;
-              our team reviews every submission within 48 hours.
+              List your items, keep your inventory, and let us bring you online
+              buyers. Create an account to get started — our team reviews every
+              new seller within 48 hours.
             </p>
             <ul className="mt-8 space-y-4">
               {[
-                'No listing fees — ever',
-                'Free inspection & fair pricing',
-                'Track your sales, cash out or store credit',
+                'Keep your inventory — no upfront transfers',
+                'We send pickup buyers straight to your door',
+                'We handle the packing & shipping drop-offs',
               ].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-sm">
                   <span className="shrink-0 text-brand-600">
@@ -265,17 +249,17 @@ function ConsignHero() {
         {/* Left — copy */}
         <div className="max-w-xl">
           <span className="eyebrow text-brand-700">
-            New &amp; pre-loved · Consignment
+            Berlin Farmers Market · Within 1 mile
           </span>
           <h1 className="mt-3 text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink md:text-5xl">
-            Sell your stuff where{' '}
-            <span className="text-brand-700">buyers already shop.</span>
+            Sell online. Keep your{' '}
+            <span className="text-brand-700">booth.</span>
           </h1>
           <p className="mt-5 max-w-md text-base text-ink/70 md:text-lg">
-            Berlin Houseware is the curated marketplace for new and verified
-            pre-loved goods across every category — listed side by side. Send the
-            things you no longer use; we photograph, price, list, and ship. You
-            just get paid — up to 80% when it sells.
+            Built for Berlin Farmers Market vendors and shops within 1 mile of 41
+            Clementon Rd. Keep your stock right where it is — we send online
+            pickup buyers straight to your door and handle the packing and
+            shipping when an order needs it.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#submit" className="btn btn-dark">
@@ -288,7 +272,7 @@ function ConsignHero() {
         <div className="lg:justify-self-end">
           <img
             src="/consign-hero.jpg"
-            alt="A consignor photographing pre-loved items to list for sale on Berlin Houseware"
+            alt="A local seller preparing items to sell online with Berlin Houseware"
             loading="eager"
             decoding="async"
             className="aspect-[3/2] w-full rounded-3xl object-cover shadow-sm ring-1 ring-black/5"
@@ -306,11 +290,11 @@ function HowItWorks() {
         <div className="mb-12 max-w-2xl">
           <span className="eyebrow text-brand-700">The process</span>
           <h2 className="mt-3 text-4xl font-extrabold uppercase tracking-tight md:text-5xl">
-            How consignment works
+            How selling works
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            Four simple steps from clutter to cash — we handle the hard parts,
-            you just send and get paid.
+            Keep your inventory, we bring the buyers — pickup straight from your
+            booth, or shipping handled at our hub. Four simple steps.
           </p>
         </div>
 
@@ -346,11 +330,12 @@ function WhySellWithUs() {
         <div className="mb-12 max-w-2xl">
           <span className="eyebrow text-brand-700">Why sell with us</span>
           <h2 className="mt-3 text-4xl font-extrabold uppercase tracking-tight md:text-5xl">
-            Why Berlin Houseware?
+            Your booth, online.
           </h2>
           <p className="mt-4 max-w-xl text-muted">
-            More than a place to offload what you no longer use — a fully managed,
-            year-round marketplace that puts your pieces in front of real buyers.
+            A digital storefront for local makers and shops — we drive online
+            buyers to your door and handle the shipping, while you keep your
+            inventory and your customer relationships.
           </p>
         </div>
 
@@ -382,24 +367,22 @@ function Locations() {
     <section className="bg-mint">
       <div className="ui-container grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <div className="max-w-xl">
-          <span className="eyebrow text-brand-700">Where your pieces sell</span>
+          <span className="eyebrow text-brand-700">Your drop-off hub</span>
           <h2 className="mt-3 text-4xl font-extrabold uppercase tracking-tight md:text-5xl">
-            Real spaces, real foot traffic
+            Drop off here when it ships
           </h2>
           <p className="mt-4 text-muted">
-            Your consigned items don’t just sit in a listing — they reach buyers
-            browsing our store in person. Prefer to hand items over rather than
-            ship? Drop them off at the location on the right.
+            Keep your inventory at your booth or shop. When an online order needs
+            shipping or local delivery, bring the sold item to our hub at 41
+            Clementon Rd — we inspect, pack, and send it, so you never stand in a
+            post-office line.
           </p>
           <p className="mt-6 text-sm text-muted">
-            Not nearby?{' '}
-            <a
-              href="#submit"
-              className="font-semibold text-brand-700 underline-offset-2 hover:underline"
-            >
-              Create a seller account
-            </a>{' '}
-            and ship your items in — we cover it.
+            Open to Berlin Farmers Market vendors and shops within{' '}
+            <span className="font-semibold text-brand-700">
+              1 mile of 41 Clementon Rd
+            </span>
+            .
           </p>
         </div>
 
@@ -529,10 +512,9 @@ function Faq() {
             Seller FAQ
           </h2>
           <p className="mt-4 max-w-sm text-muted">
-            Everything you need to know about consigning your items with Berlin
-            Houseware — what we accept, how pricing and payouts work, timelines,
-            and what happens to items that don’t sell. Your items list side by
-            side with our new collection, so they reach buyers from day one.
+            Everything about selling with Berlin Houseware — who can join, how
+            pickup and drop-off shipping work, payouts, and getting set up. Keep
+            your inventory; we bring the buyers.
           </p>
           <a href="#submit" className="btn btn-dark mt-6 !py-2 text-sm">
             Create a seller account
@@ -576,11 +558,11 @@ function PortalCard() {
     <div className="flex flex-col justify-center rounded-3xl bg-mint p-8 text-center shadow-sm ring-1 ring-black/5 md:p-10">
       <span className="eyebrow text-brand-700">Consignor portal</span>
       <h3 className="mt-3 text-2xl font-extrabold uppercase tracking-tight">
-        Register to consign
+        Register to sell
       </h3>
       <p className="mx-auto mt-3 max-w-sm text-sm text-muted">
-        Create your consignor account to submit items, follow every sale, and
-        cash out — all in one place.
+        Create your seller account to list items, follow every sale, and cash
+        out — all in one place.
       </p>
 
       <a

@@ -24,7 +24,7 @@ const COLUMNS = [
       {label: 'Sell your items', to: '/consign'},
       {label: 'How it works', to: '/consign'},
       {label: 'Payouts', to: '/consign'},
-      {label: 'Seller FAQ', to: '/consign'},
+      {label: 'Seller FAQ', to: '/faq'},
     ],
   },
   {
@@ -46,15 +46,16 @@ export function Footer({
   return (
     <footer className="bg-ink text-white">
       <div className="ui-container py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-6">
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="md:col-span-2 lg:col-span-2">
             <span className="text-2xl font-extrabold lowercase tracking-tight text-white">
               berlin<span className="text-brand-400">houseware</span>
             </span>
             <p className="mt-4 max-w-xs text-sm text-white/60">
-              New and verified pre-loved finds across every category. Live
-              beautifully, waste less — and give great pieces a second life.
+              An Etsy-meets-Amazon marketplace at the Berlin Farmers Market (41
+              Clementon Rd). Shop local housewares, custom crafts, and services —
+              picked up from the seller, delivered, or shipped to your door.
             </p>
             <div className="mt-6 flex gap-3">
               {SOCIALS.map((s) => (
@@ -109,6 +110,29 @@ export function Footer({
               </Await>
             </Suspense>
           </div>
+        </div>
+      </div>
+
+      {/* Local consignment callout */}
+      <div className="border-t border-white/10">
+        <div className="ui-container flex flex-col items-start gap-4 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-brand-400">South Jersey makers &amp; sellers</p>
+            <p className="mt-1 text-lg font-bold text-white">
+              Consign with us at the Berlin Farmers Market.
+            </p>
+            <p className="mt-1 text-sm text-white/60">
+              Bring your housewares, handmade crafts, or surplus stock to 41
+              Clementon Rd — local pickup, delivery, and shipping, handled.
+            </p>
+          </div>
+          <Link
+            to="/consign"
+            prefetch="intent"
+            className="btn shrink-0 bg-white text-ink hover:bg-mint"
+          >
+            Become a Local Seller
+          </Link>
         </div>
       </div>
 

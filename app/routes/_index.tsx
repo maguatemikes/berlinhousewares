@@ -12,9 +12,10 @@ import {siteOrigin} from '~/lib/seo';
 const HERO_IMAGE = 'https://berlinhousewares.com/hero-bg.webp';
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Berlin Houseware — New & Pre-Loved Marketplace';
+  const title =
+    'Berlin Houseware — Shop Online, Experience Berlin in Person';
   const description =
-    'Buy, sell & consign new and verified pre-loved goods at Berlin Houseware — a trusted marketplace spanning home, electronics, apparel, sporting goods and more. Every secondhand piece is hand-inspected before listing.';
+    'The charm of Etsy. The speed of Amazon. The energy of Berlin. Shop custom crafts, everyday housewares, and trusted local services from makers at the Berlin Farmers Market and within 1 mile of 41 Clementon Rd. Pick up directly from the seller, or get your order delivered locally or shipped nationwide.';
   const origin = siteOrigin(matches);
   const url = `${origin}/`;
   return [
@@ -107,10 +108,12 @@ export default function Homepage() {
   return (
     <div className="bg-paper">
       <Hero />
-      <ValueProps />
+      <Pillars />
+      <FeaturedOfferings />
       <CategoryTiles departments={departments} />
       <TrendingProducts products={data.recommendedProducts} />
-      <ConsignBand />
+      <Mission />
+      <SellerCallout />
       <NewsletterBand />
     </div>
   );
@@ -211,39 +214,37 @@ function Hero() {
         {/* Copy */}
         <div className="max-w-xl">
           <span className="eyebrow text-brand-300">
-            New Drops · Verified Pre-Loved
+            Berlin Farmers Market · 41 Clementon Rd
           </span>
           <h1 className="mt-4 text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-white md:text-7xl">
-            New &amp;
+            Shop Online.
             <br />
-            Pre‑Loved
+            Experience <span className="text-brand-400">Berlin</span>
             <br />
-            <span className="text-brand-400">Marketplace</span>
+            in Person.
           </h1>
           <p className="mt-4 text-lg font-semibold text-brand-300 md:text-xl">
-            Buy, sell &amp; consign — one marketplace.
+            The charm of Etsy. The speed of Amazon.
           </p>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75 md:text-lg">
-            Two ways to shop, one marketplace you can trust. Browse brand-new
-            drops right next to verified pre-loved finds across home,
-            electronics, apparel, sporting goods and more — every secondhand
-            piece is hand-inspected and authenticated before it&apos;s listed.
-            Got pieces of your own? Consign them in minutes: we handle the
-            photos, listing, and shipping, and you keep up to 80% when they
-            sell.
+            Discover handmade crafts, custom products, everyday housewares, and
+            trusted local home services from independent makers at the Berlin
+            Farmers Market (41 Clementon Rd) and throughout Berlin, NJ and Camden
+            County. Pick up directly from the seller and make a day of it — or
+            get your order delivered or shipped to your door.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               to={shopTo}
               className="btn bg-coral text-white hover:bg-coral-dark"
             >
-              Shop
+              Shop Local &amp; Custom
             </Link>
             <Link
               to="/consign"
               className="btn border-white/60 text-white hover:bg-white/10"
             >
-              Start selling
+              Become a Local Seller
             </Link>
           </div>
         </div>
@@ -1034,6 +1035,206 @@ function NewsletterBand() {
         </p>
       </div>
     </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Pillars — why Berlin Housewares                                              */
+/* -------------------------------------------------------------------------- */
+function Pillars() {
+  const pillars = [
+    {
+      k: 'The experience',
+      t: 'Social, Food & Fun',
+      d: 'Browse crafts, custom goods, housewares, and local services online, then visit 41 Clementon Rd to enjoy the food, entertainment, and atmosphere of the Berlin Farmers Market.',
+    },
+    {
+      k: 'The people',
+      t: 'Meet Local Makers',
+      d: 'Vendors and shops within 1 mile keep their own inventory. Choose local pickup to visit their booth or shop directly, meet the maker, and build real community relationships.',
+    },
+    {
+      k: 'The logistics',
+      t: 'Pickup, Delivery, or Ship',
+      d: 'Can’t make the trip? Sellers simply drop sold items at our Berlin Housewares hub for fast local delivery or nationwide shipping.',
+    },
+  ];
+  return (
+    <section className="bg-paper">
+      <div className="ui-container py-16 md:py-24">
+        <span className="eyebrow text-brand-700">Why Berlin Housewares?</span>
+        <h2 className="mt-3 max-w-4xl text-3xl font-extrabold uppercase leading-[1.03] tracking-tight text-ink md:text-5xl">
+          The charm of Etsy. The speed of Amazon.{' '}
+          <span className="text-brand-700">The energy of Berlin.</span>
+        </h2>
+        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-black/10">
+          {pillars.map((p, i) => (
+            <div key={p.t} className="md:px-10 md:first:pl-0 md:last:pr-0">
+              <div className="flex items-baseline gap-3">
+                <span className="text-sm font-extrabold tabular-nums text-brand-700">
+                  0{i + 1}
+                </span>
+                <span className="eyebrow text-muted">{p.k}</span>
+              </div>
+              <h3 className="mt-5 text-2xl font-extrabold uppercase leading-[1.05] tracking-tight text-ink">
+                {p.t}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Featured offerings — four ways to shop                                       */
+/* -------------------------------------------------------------------------- */
+const OFFERINGS: Array<{name: string; blurb: string; to: string}> = [
+  {
+    name: 'Everyday Housewares',
+    blurb:
+      'Kitchen essentials, home decor, and practical finds from Berlin vendors — ready for same-day market pickup or fast shipping.',
+    to: '/collections/all',
+  },
+  {
+    name: 'Handmade & Crafts',
+    blurb:
+      'Handmade gifts, custom woodwork, and artisan decor — one-of-a-kind pieces made by local creators right here in Berlin, NJ.',
+    to: '/handmade-crafts',
+  },
+  {
+    name: 'Custom & Made-to-Order',
+    blurb:
+      'Work directly with local makers for personalized gifts, custom sizes, and bespoke builds — without big-box markups.',
+    to: '/custom-made-to-order',
+  },
+  {
+    name: 'Local Home Services',
+    blurb:
+      'Hire vetted local pros in Berlin, Voorhees, Clementon, and Atco for custom installs, furniture assembly, repairs, and home projects.',
+    to: '/local-home-services',
+  },
+];
+
+function FeaturedOfferings() {
+  return (
+    <Section className="bg-mint">
+      <SectionHead eyebrow="What you can shop" title="Four ways to shop local" />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {OFFERINGS.map((o) => (
+          <Link
+            key={o.name}
+            to={o.to}
+            prefetch="intent"
+            className="group relative flex min-h-[12rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink p-5 lg:min-h-[14rem]"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-800 to-ink" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+            <div className="relative">
+              <h3 className="text-base font-semibold uppercase leading-tight tracking-[0.02em] text-white md:text-lg">
+                {o.name}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/80">
+                {o.blurb}
+              </p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Mission — grassroots / about                                                 */
+/* -------------------------------------------------------------------------- */
+function Mission() {
+  return (
+    <Section className="bg-paper">
+      <div className="grid gap-8 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-5">
+          <span className="eyebrow text-brand-700">About Berlin Housewares</span>
+          <h2 className="mt-3 text-3xl font-extrabold uppercase leading-[1.03] tracking-tight text-ink md:text-5xl">
+            Built by community,{' '}
+            <span className="text-brand-700">not ad algorithms.</span>
+          </h2>
+        </div>
+        <div className="md:col-span-6 md:col-start-7">
+          <p className="text-lg leading-relaxed text-ink/80 md:text-xl">
+            Berlin Housewares isn’t a giant tech company spending millions on ads
+            to push mass-produced goods. We’re a grassroots marketplace rooted at
+            41 Clementon Rd inside the Berlin Farmers Market, built to help South
+            Jersey makers, crafters, houseware vendors, and local service pros get
+            discovered naturally.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-ink/80 md:text-xl">
+            Every purchase supports a real neighbor within 1 mile of our hub.
+          </p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Seller callout — bottom banner                                               */
+/* -------------------------------------------------------------------------- */
+function SellerCallout() {
+  const mapQuery = '41 Clementon Rd, Berlin, NJ 08009';
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    mapQuery,
+  )}`;
+  const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
+    mapQuery,
+  )}&z=15&output=embed`;
+  return (
+    <Section className="bg-mint">
+      <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
+        {/* Seller recruitment pitch */}
+        <div className="flex flex-col justify-center">
+          <span className="eyebrow text-brand-700">For local sellers</span>
+          <h2 className="mt-3 text-3xl font-extrabold uppercase leading-[1.05] tracking-tight text-ink md:text-4xl">
+            Have a booth at the market or a shop within 1 mile?
+          </h2>
+          <p className="mt-4 max-w-md leading-relaxed text-muted">
+            Keep your inventory right where it is — and skip expensive ad fees. We
+            spotlight your business in local South Jersey search results, send
+            online pickup customers straight to your door, and handle packing and
+            shipping when an order needs delivery.
+          </p>
+          <address className="mt-6 not-italic text-sm font-semibold text-ink">
+            41 Clementon Rd, Berlin, NJ 08009
+          </address>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/consign" className="btn btn-dark">
+              Partner With Berlin Housewares
+            </Link>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+
+        {/* Google Maps embed of the pickup hub */}
+        <div className="overflow-hidden rounded-3xl border border-black/10 bg-mint-deep">
+          <iframe
+            title="Berlin Housewares — 41 Clementon Rd, Berlin, NJ"
+            src={embedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full min-h-[340px] w-full"
+            style={{border: 0}}
+          />
+        </div>
+      </div>
+    </Section>
   );
 }
 
