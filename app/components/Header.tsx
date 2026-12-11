@@ -89,7 +89,7 @@ export function Header({header, departments, customer, cart}: HeaderProps) {
               prefetch="intent"
               to="/"
               end
-              aria-label={`${shop.name || 'Berlin Houseware'} home`}
+              aria-label={`${shop.name || 'Berlin Housewares'} home`}
             >
               <Logo />
             </NavLink>
@@ -867,10 +867,10 @@ function CartBanner() {
 function Logo() {
   return (
     <svg
-      viewBox="0 0 360 82"
+      viewBox="0 0 384 82"
       className="h-8 w-auto md:h-9"
       role="img"
-      aria-label="Berlin Houseware home"
+      aria-label="Berlin Housewares home"
     >
       {/* House roof spanning the "house" letters (x 123→251, aligned to Inter) */}
       <path
@@ -890,7 +890,7 @@ function Logo() {
         fontSize="46"
         letterSpacing="-2.5"
       >
-        <tspan fill="#101410">berlin</tspan><tspan fill="#37ad57">houseware</tspan>
+        <tspan fill="#101410">berlin</tspan><tspan fill="#37ad57">housewares</tspan>
       </text>
     </svg>
   );

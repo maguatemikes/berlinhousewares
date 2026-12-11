@@ -1,6 +1,7 @@
 import {useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/policies._index';
 import type {PoliciesQuery, PolicyItemFragment} from 'storefrontapi.generated';
+import {siteOrigin} from '~/lib/seo';
 
 export async function loader({context}: Route.LoaderArgs) {
   const data: PoliciesQuery = await context.storefront.query(POLICIES_QUERY);
@@ -21,8 +22,9 @@ export async function loader({context}: Route.LoaderArgs) {
   return {policies};
 }
 
-export const meta: Route.MetaFunction = () => [
-  {title: 'Policies — Berlin Houseware'},
+export const meta: Route.MetaFunction = ({matches}) => [
+  {title: 'Policies — Berlin Housewares'},
+  {tagName: 'link', rel: 'canonical', href: `${siteOrigin(matches)}/policies`},
 ];
 
 export default function Policies() {

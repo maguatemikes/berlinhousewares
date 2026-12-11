@@ -10,10 +10,10 @@ import {siteOrigin, socialMeta} from '~/lib/seo';
 export const meta: Route.MetaFunction = ({data, matches}) => {
   const seller = data?.seller;
   const name = seller?.name;
-  const title = name ? `${name} — Berlin Houseware` : 'Seller — Berlin Houseware';
+  const title = name ? `${name} — Berlin Housewares` : 'Seller — Berlin Housewares';
   const description = name
-    ? `Shop ${name}'s store on Berlin Houseware — ${seller?.productCount} products.`
-    : 'Seller store on Berlin Houseware.';
+    ? `Shop ${name}'s store on Berlin Housewares — ${seller?.productCount} products.`
+    : 'Seller store on Berlin Housewares.';
   // Prefer the seller's own logo, then a product photo, else the site image.
   const image =
     seller?.logoUrl ||
@@ -25,6 +25,8 @@ export const meta: Route.MetaFunction = ({data, matches}) => {
   return [
     {title},
     {name: 'description', content: description},
+    // Sort / search / pagination variants all point back to the store's base URL.
+    ...(url ? [{tagName: 'link', rel: 'canonical', href: url}] : []),
     ...socialMeta({title, description, url, image}),
   ];
 }
@@ -272,7 +274,7 @@ function AboutTab({name}: {name: string}) {
         About {name}
       </h2>
       <p className="mt-4 text-muted">
-        {name} is a verified consignor on Berlin Houseware. Every item is
+        {name} is a verified consignor on Berlin Housewares. Every item is
         inspected and authenticated before it&apos;s listed.
       </p>
       <p className="mt-3 text-sm text-muted">
@@ -295,7 +297,7 @@ function PoliciesTab() {
     },
     {
       t: 'Authenticity',
-      d: 'Every piece is inspected and authenticated by Berlin Houseware before listing.',
+      d: 'Every piece is inspected and authenticated by Berlin Housewares before listing.',
     },
   ];
   return (

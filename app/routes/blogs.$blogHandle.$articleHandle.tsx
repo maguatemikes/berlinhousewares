@@ -2,11 +2,13 @@ import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/blogs.$blogHandle.$articleHandle';
 import {Image} from '@shopify/hydrogen';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {siteOrigin} from '~/lib/seo';
 
-export const meta: Route.MetaFunction = ({data}) => {
+export const meta: Route.MetaFunction = ({data, params, matches}) => {
   const article = data?.article;
-  if (!article) return [{title: 'Article — Berlin Houseware'}];
-  const title = article.seo?.title || `${article.title} — Berlin Houseware`;
+  if (!article) return [{title: 'Article — Berlin Housewares'}];
+  const url = `${siteOrigin(matches)}/blogs/${params.blogHandle}/${params.articleHandle}`;
+  const title = article.seo?.title || `${article.title} — Berlin Housewares`;
   const description = (article.seo?.description || article.title)
     .replace(/\s+/g, ' ')
     .trim()
@@ -15,6 +17,7 @@ export const meta: Route.MetaFunction = ({data}) => {
   return [
     {title},
     {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: url},
     {property: 'og:type', content: 'article'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -37,7 +40,7 @@ export const meta: Route.MetaFunction = ({data}) => {
         author: article.author?.name
           ? {'@type': 'Person', name: article.author.name}
           : undefined,
-        publisher: {'@type': 'Organization', name: 'Berlin Houseware'},
+        publisher: {'@type': 'Organization', name: 'Berlin Housewares'},
       },
     },
   ];
@@ -254,7 +257,7 @@ function SidebarCard({article}: {article: SidebarArticle}) {
           />
         ) : (
           <div className="grid h-full place-items-center text-xs font-bold lowercase text-brand-600">
-            berlinhouseware
+            berlinhousewares
           </div>
         )}
       </div>

@@ -8,9 +8,9 @@ import {siteOrigin} from '~/lib/seo';
  * Leads with the new & curated side, then pre-loved / consignment, then values.
  */
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'About Us — Berlin Houseware';
+  const title = 'About Us — Berlin Housewares';
   const description =
-    'Berlin Houseware is a curated marketplace for new and verified pre-loved homeware — listed side by side. Meet the people bringing quality kitchen, dining, décor, and lighting to more homes, with less waste.';
+    'Berlin Housewares is a curated marketplace for new and verified pre-loved homeware — listed side by side. Meet the people bringing quality kitchen, dining, décor, and lighting to more homes, with less waste.';
   const url = `${siteOrigin(matches)}/pages/about`;
   return [
     {title},
@@ -30,7 +30,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
         name: title,
         description,
         url,
-        publisher: {'@type': 'Organization', name: 'Berlin Houseware'},
+        publisher: {'@type': 'Organization', name: 'Berlin Housewares'},
       },
     },
   ];
@@ -62,7 +62,7 @@ function AboutHero() {
           Homeware worth <span className="text-brand-400">keeping.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-white/70">
-          Berlin Houseware is a curated marketplace for new and verified
+          Berlin Housewares is a curated marketplace for new and verified
           pre-loved homeware — listed side by side. Great new pieces and quality
           second-hand finds, in one place, for people who care how their home
           looks and where their things come from.
@@ -92,7 +92,7 @@ function Intro() {
         </div>
         <div className="space-y-4 text-muted">
           <p>
-            We started Berlin Houseware on a simple idea: a beautiful home
+            We started Berlin Housewares on a simple idea: a beautiful home
             shouldn&apos;t mean buying everything brand new — and buying
             second-hand shouldn&apos;t feel like a compromise. So we built one
             store for both.

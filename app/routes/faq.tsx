@@ -41,9 +41,9 @@ const SELLER_FAQS: Faq[] = [
 ];
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'FAQ — How Berlin Houseware Works';
+  const title = 'FAQ — How Berlin Housewares Works';
   const description =
-    'How Berlin Houseware works: local pickup directly from the seller, local delivery, nationwide shipping, custom orders, and how to sell as a Berlin Farmers Market vendor or nearby shop within 1 mile of 41 Clementon Rd.';
+    'How Berlin Housewares works: local pickup directly from the seller, local delivery, nationwide shipping, custom orders, and how to sell as a Berlin Farmers Market vendor or nearby shop within 1 mile of 41 Clementon Rd.';
   const origin = siteOrigin(matches);
   const url = `${origin}/faq`;
   const all = [...SHOPPER_FAQS, ...SELLER_FAQS];

@@ -17,11 +17,11 @@ import {siteOrigin} from '~/lib/seo';
 export const meta: Route.MetaFunction = ({data, matches}) => {
   const collection = data?.collection;
   const title = collection
-    ? `${collection.title} — Berlin Houseware`
-    : 'Collection — Berlin Houseware';
+    ? `${collection.title} — Berlin Housewares`
+    : 'Collection — Berlin Housewares';
   const description = (
     collection?.description ||
-    `Shop the ${collection?.title ?? ''} collection at Berlin Houseware — new & pre-loved homeware.`
+    `Shop the ${collection?.title ?? ''} collection at Berlin Housewares — new & pre-loved homeware.`
   )
     .replace(/\s+/g, ' ')
     .trim()

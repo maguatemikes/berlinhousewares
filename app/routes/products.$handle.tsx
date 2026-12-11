@@ -36,15 +36,15 @@ import {siteOrigin} from '~/lib/seo';
 export const meta: Route.MetaFunction = ({data, matches}) => {
   const product = data?.product;
   if (!product) {
-    return [{title: 'Product | Berlin Houseware'}];
+    return [{title: 'Product | Berlin Housewares'}];
   }
 
   const variant = product.selectedOrFirstAvailableVariant;
-  const title = product.seo?.title || `${product.title} | Berlin Houseware`;
+  const title = product.seo?.title || `${product.title} | Berlin Housewares`;
   const description = (
     product.seo?.description ||
     product.description ||
-    `Shop ${product.title} at Berlin Houseware — new & pre-loved streetwear.`
+    `Shop ${product.title} at Berlin Housewares — new & pre-loved streetwear.`
   )
     .replace(/\s+/g, ' ')
     .trim()
@@ -72,7 +72,7 @@ export const meta: Route.MetaFunction = ({data, matches}) => {
         name: product.title,
         description,
         image: image ? [image] : undefined,
-        brand: {'@type': 'Brand', name: product.vendor || 'Berlin Houseware'},
+        brand: {'@type': 'Brand', name: product.vendor || 'Berlin Housewares'},
         sku: variant?.sku || undefined,
         offers: variant?.price
           ? {
@@ -401,7 +401,7 @@ export default function Product() {
                   <li>Verified authentic — inspected by our team</li>
                   {product.vendor && <li>Brand: {product.vendor}</li>}
                   {selectedVariant?.sku && <li>SKU: {selectedVariant.sku}</li>}
-                  <li>Ships from Berlin Houseware</li>
+                  <li>Ships from Berlin Housewares</li>
                 </ul>
               </Accordion>
               <Accordion title="Reviews (373)" meta={<Stars />}>

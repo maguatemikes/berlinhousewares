@@ -14,9 +14,9 @@ import {GridPending} from '~/components/GridPending';
 import {siteOrigin, SITE_SHARE_IMAGE} from '~/lib/seo';
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Shop All — Berlin Houseware';
+  const title = 'Shop All — Berlin Housewares';
   const description =
-    'Browse everything at Berlin Houseware — new and verified pre-loved homeware. Filter by color, brand, and price to find your next piece.';
+    'Browse everything at Berlin Housewares — new and verified pre-loved homeware. Filter by color, brand, and price to find your next piece.';
   const url = `${siteOrigin(matches)}/collections/all`;
   return [
     {title},

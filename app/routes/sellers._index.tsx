@@ -6,13 +6,15 @@ import {SelectMenu} from '~/components/SelectMenu';
 import {siteOrigin, socialMeta} from '~/lib/seo';
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Sellers — Berlin Houseware';
+  const title = 'Sellers — Berlin Housewares';
   const description =
-    'Browse the consignors selling on Berlin Houseware — each with their own store.';
+    'Browse the consignors selling on Berlin Housewares — each with their own store.';
+  const url = `${siteOrigin(matches)}/sellers`;
   return [
     {title},
     {name: 'description', content: description},
-    ...socialMeta({title, description, url: `${siteOrigin(matches)}/sellers`}),
+    {tagName: 'link', rel: 'canonical', href: url},
+    ...socialMeta({title, description, url}),
   ];
 };
 
@@ -421,7 +423,7 @@ function SellerCard({s}: {s: SellerSummary}) {
 
           <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-white/70">
             {s.bio ||
-              'Verified pre-loved pieces, inspected and authenticated by Berlin Houseware.'}
+              'Verified pre-loved pieces, inspected and authenticated by Berlin Housewares.'}
           </p>
 
           <span className="mt-5 flex h-11 w-full items-center justify-center rounded-md bg-white text-sm font-semibold text-ink transition-colors group-hover:bg-brand-700 group-hover:text-white">

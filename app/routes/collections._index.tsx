@@ -3,6 +3,19 @@ import type {Route} from './+types/collections._index';
 import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import {siteOrigin} from '~/lib/seo';
+
+// This page had no meta at all (no title, no canonical). Paginated views point
+// back to the base URL.
+export const meta: Route.MetaFunction = ({matches}) => [
+  {title: 'Collections — Berlin Housewares'},
+  {name: 'description', content: 'Browse every collection on Berlin Housewares.'},
+  {
+    tagName: 'link',
+    rel: 'canonical',
+    href: `${siteOrigin(matches)}/collections`,
+  },
+];
 
 export async function loader(args: Route.LoaderArgs) {
   // Start fetching non-critical data without blocking time to first byte

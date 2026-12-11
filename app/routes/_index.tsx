@@ -13,7 +13,7 @@ const HERO_IMAGE = 'https://berlinhousewares.com/hero-bg.webp';
 
 export const meta: Route.MetaFunction = ({matches}) => {
   const title =
-    'Berlin Houseware — Shop Online, Experience Berlin in Person';
+    'Berlin Housewares — Shop Online, Experience Berlin in Person';
   const description =
     'The charm of Etsy. The speed of Amazon. The energy of Berlin. Shop custom crafts, everyday housewares, and trusted local services from makers at the Berlin Farmers Market and within 1 mile of 41 Clementon Rd. Pick up directly from the seller, or get your order delivered locally or shipped nationwide.';
   const origin = siteOrigin(matches);
@@ -23,7 +23,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     {name: 'description', content: description},
     {tagName: 'link', rel: 'canonical', href: url},
     {property: 'og:type', content: 'website'},
-    {property: 'og:site_name', content: 'Berlin Houseware'},
+    {property: 'og:site_name', content: 'Berlin Housewares'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     {property: 'og:url', content: url},
@@ -36,7 +36,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
       'script:ld+json': {
         '@context': 'https://schema.org',
         '@type': 'OnlineStore',
-        name: 'Berlin Houseware',
+        name: 'Berlin Housewares',
         url,
         description,
       },
@@ -45,7 +45,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
       'script:ld+json': {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Berlin Houseware',
+        name: 'Berlin Housewares',
         url,
         potentialAction: {
           '@type': 'SearchAction',
@@ -275,7 +275,7 @@ function Hero() {
               src="/hero-phone.webp"
               srcSet="/hero-phone-680.webp 680w, /hero-phone.webp 1162w"
               sizes="(min-width: 768px) 560px, 460px"
-              alt="Shop Berlin Houseware from your phone"
+              alt="Shop Berlin Housewares from your phone"
               decoding="async"
               className="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-contain"
               draggable={false}
@@ -427,7 +427,7 @@ function PhoneProductCards({cards}: {cards: HeroCard[]}) {
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
             <span className="text-[10px] font-bold lowercase leading-none text-ink">
-              berlin<span className="text-brand-700">houseware</span>
+              berlin<span className="text-brand-700">housewares</span>
             </span>
           </div>
           <svg
@@ -895,7 +895,7 @@ function ConsignBand() {
         <div className="border-b border-black/5 p-4 md:px-8 md:py-5">
           <div
             role="tablist"
-            aria-label="Buy or sell on Berlin Houseware"
+            aria-label="Buy or sell on Berlin Housewares"
             className="inline-flex rounded-2xl bg-mint p-1"
           >
             {HIW_PANELS.map((p) => {

@@ -1,9 +1,17 @@
 import {useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {siteOrigin} from '~/lib/seo';
 
-export const meta: Route.MetaFunction = ({data}) => {
-  return [{title: `Hydrogen | ${data?.page.title ?? ''}`}];
+export const meta: Route.MetaFunction = ({data, params, matches}) => {
+  return [
+    {title: `Hydrogen | ${data?.page.title ?? ''}`},
+    {
+      tagName: 'link',
+      rel: 'canonical',
+      href: `${siteOrigin(matches)}/pages/${params.handle}`,
+    },
+  ];
 };
 
 export async function loader(args: Route.LoaderArgs) {

@@ -68,7 +68,7 @@ export async function loader({context}: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({matches}) => {
   const origin = siteOrigin(matches);
   const url = `${origin}/pages/berlin-nj`;
-  const title = 'Berlin, NJ Store — Pickup & Hours | Berlin Houseware';
+  const title = 'Berlin, NJ Store — Pickup & Hours | Berlin Housewares';
   const description = `Visit Berlin Housewares at ${STORE.streetAddress}, ${STORE.locality}, ${STORE.region} ${STORE.postalCode}. Free in-store pickup (${STORE.pickupReady.toLowerCase()}) on new and pre-loved homeware, serving Berlin, Hainesport and the surrounding Burlington & Camden County area.`;
 
   return [

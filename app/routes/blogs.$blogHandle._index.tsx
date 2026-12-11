@@ -4,18 +4,21 @@ import {Image, getPaginationVariables} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {siteOrigin} from '~/lib/seo';
 
-export const meta: Route.MetaFunction = ({data}) => {
+export const meta: Route.MetaFunction = ({data, params, matches}) => {
   const blogTitle = data?.blog?.title;
+  const url = `${siteOrigin(matches)}/blogs/${params.blogHandle}`;
   const title = blogTitle
-    ? `${blogTitle} — Berlin Houseware`
-    : 'Blog — Berlin Houseware';
+    ? `${blogTitle} — Berlin Housewares`
+    : 'Blog — Berlin Housewares';
   const description = blogTitle
-    ? `${blogTitle} — stories and guides from Berlin Houseware on homeware, consignment, and living with less.`
-    : 'Stories and guides from Berlin Houseware.';
+    ? `${blogTitle} — stories and guides from Berlin Housewares on homeware, consignment, and living with less.`
+    : 'Stories and guides from Berlin Housewares.';
   return [
     {title},
     {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: url},
     {property: 'og:type', content: 'website'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
@@ -154,7 +157,7 @@ function ArticleItem({
           />
         ) : (
           <div className="grid h-full place-items-center text-brand-600">
-            <span className="text-sm font-bold lowercase">berlinhouseware</span>
+            <span className="text-sm font-bold lowercase">berlinhousewares</span>
           </div>
         )}
       </div>

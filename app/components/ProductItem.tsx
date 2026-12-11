@@ -92,7 +92,7 @@ export function ProductItem({
           />
         ) : (
           <div className="grid h-full place-items-center text-brand-600">
-            <span className="text-sm font-bold lowercase">berlinhouseware</span>
+            <span className="text-sm font-bold lowercase">berlinhousewares</span>
           </div>
         )}
 
@@ -115,7 +115,7 @@ export function ProductItem({
           {product.title}
         </h4>
         <p className="text-xs text-muted">
-          {product.vendor || 'Berlin Houseware'}
+          {product.vendor || 'Berlin Housewares'}
         </p>
         <div className="mt-1 text-sm font-bold text-brand-700">
           <Money data={product.priceRange.minVariantPrice} />

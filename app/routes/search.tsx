@@ -27,8 +27,8 @@ export const meta: Route.MetaFunction = ({location}) => {
   return [
     {
       title: term
-        ? `Search: ${term} — Berlin Houseware`
-        : 'Search — Berlin Houseware',
+        ? `Search: ${term} — Berlin Housewares`
+        : 'Search — Berlin Housewares',
     },
   ];
 };

@@ -1,15 +1,23 @@
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/policies.$handle';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
+import {siteOrigin} from '~/lib/seo';
 
 type SelectedPolicies = keyof Pick<
   Shop,
   'privacyPolicy' | 'shippingPolicy' | 'termsOfService' | 'refundPolicy'
 >;
 
-export const meta: Route.MetaFunction = ({data}) => {
+export const meta: Route.MetaFunction = ({data, params, matches}) => {
   const title = data?.policy.title ?? 'Policy';
-  return [{title: `${title} — Berlin Houseware`}];
+  return [
+    {title: `${title} — Berlin Housewares`},
+    {
+      tagName: 'link',
+      rel: 'canonical',
+      href: `${siteOrigin(matches)}/policies/${params.handle}`,
+    },
+  ];
 };
 
 export async function loader({params, context}: Route.LoaderArgs) {

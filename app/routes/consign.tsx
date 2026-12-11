@@ -16,12 +16,12 @@ const PORTAL_REGISTER_URL =
  *  as FAQPage structured data (JSON-LD) for SEO rich results. */
 const FAQS = [
   {
-    q: 'Who can sell on Berlin Houseware?',
+    q: 'Who can sell on Berlin Housewares?',
     a: 'We partner with Berlin Farmers Market vendors and independent businesses, crafters, and local service providers located within a 1-mile radius of 41 Clementon Rd, Berlin, NJ. If that’s you, you can list online with us.',
   },
   {
     q: 'Do I have to hand over my inventory upfront?',
-    a: 'No. You keep 100% of your stock at your own booth, shop, or workspace. You only bring an item to Berlin Houseware after it sells online and needs shipping or local delivery — nothing is stored off-site.',
+    a: 'No. You keep 100% of your stock at your own booth, shop, or workspace. You only bring an item to Berlin Housewares after it sells online and needs shipping or local delivery — nothing is stored off-site.',
   },
   {
     q: 'What happens when a buyer chooses local pickup?',
@@ -88,7 +88,7 @@ const LOCATIONS: Array<{
   mapsUrl?: string;
 }> = [
   {
-    name: 'Berlin Houseware',
+    name: 'Berlin Housewares',
     address: ['41 Clementon Rd', 'Berlin, NJ 08009'],
     // ⚠️ TODO: confirm real opening hours (placeholder below).
     hours: '[Add opening hours]',
@@ -132,7 +132,7 @@ const WHY_US = [
 ];
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Sell at the Berlin Farmers Market | Berlin Houseware';
+  const title = 'Sell at the Berlin Farmers Market | Berlin Housewares';
   const description =
     'Sell online and keep your inventory. Built for Berlin Farmers Market vendors and shops within 1 mile of 41 Clementon Rd — we send online buyers straight to your booth and handle the packing and shipping when an order needs it. No upfront transfers, no post-office lines.';
   const origin = siteOrigin(matches);
@@ -140,10 +140,11 @@ export const meta: Route.MetaFunction = ({matches}) => {
   return [
     {title},
     {name: 'description', content: description},
+    {tagName: 'link', rel: 'canonical', href: url},
     {
       name: 'keywords',
       content:
-        'sell at Berlin Farmers Market, local sellers Berlin NJ, vendor booth online, sell crafts South Jersey, local pickup, drop-off shipping, Berlin Houseware',
+        'sell at Berlin Farmers Market, local sellers Berlin NJ, vendor booth online, sell crafts South Jersey, local pickup, drop-off shipping, Berlin Housewares',
     },
     ...socialMeta({title, description, url}),
     {
@@ -160,7 +161,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
       'script:ld+json': {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: 'How selling works at Berlin Houseware',
+        name: 'How selling works at Berlin Housewares',
         description:
           'Sell online while keeping your inventory at your Berlin Farmers Market booth — buyers pick up from you, or we handle shipping drop-offs. Four simple steps.',
         step: HOW_STEPS.map((s, i) => ({
@@ -272,7 +273,7 @@ function ConsignHero() {
         <div className="lg:justify-self-end">
           <img
             src="/consign-hero.jpg"
-            alt="A local seller preparing items to sell online with Berlin Houseware"
+            alt="A local seller preparing items to sell online with Berlin Housewares"
             loading="eager"
             decoding="async"
             className="aspect-[3/2] w-full rounded-3xl object-cover shadow-sm ring-1 ring-black/5"
@@ -512,7 +513,7 @@ function Faq() {
             Seller FAQ
           </h2>
           <p className="mt-4 max-w-sm text-muted">
-            Everything about selling with Berlin Houseware — who can join, how
+            Everything about selling with Berlin Housewares — who can join, how
             pickup and drop-off shipping work, payouts, and getting set up. Keep
             your inventory; we bring the buyers.
           </p>
@@ -591,7 +592,7 @@ function PortalCard() {
       <div className="mt-8 border-t border-black/10 pt-6">
         <img
           src="/consignor-portal-qr.svg"
-          alt="QR code that opens the Berlin Houseware consignor portal"
+          alt="QR code that opens the Berlin Housewares consignor portal"
           width="144"
           height="144"
           className="mx-auto h-36 w-36 rounded-2xl ring-1 ring-black/5"

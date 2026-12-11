@@ -23,9 +23,9 @@ type JournalArticle = {
 };
 
 export const meta: Route.MetaFunction = ({matches}) => {
-  const title = 'Journal — Berlin Houseware';
+  const title = 'Journal — Berlin Housewares';
   const description =
-    'Stories, guides, and inspiration from Berlin Houseware on new and pre-loved homeware, consignment, and living beautifully with less.';
+    'Stories, guides, and inspiration from Berlin Housewares on new and pre-loved homeware, consignment, and living beautifully with less.';
   return [
     {title},
     {name: 'description', content: description},
@@ -83,7 +83,7 @@ export default function Journal() {
         <div className="ui-container py-16 md:py-24">
           <span className="eyebrow text-brand-700">The Journal</span>
           <h1 className="mt-3 text-4xl font-extrabold uppercase leading-[1.05] tracking-tight md:text-6xl">
-            Stories from Berlin Houseware
+            Stories from Berlin Housewares
           </h1>
           <div className="mt-12">
             <EmptyState />
@@ -100,7 +100,7 @@ export default function Journal() {
         <div className="ui-container pb-6 pt-14 md:pt-20">
           <span className="eyebrow text-brand-700">The Journal</span>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold uppercase leading-[1.05] tracking-tight md:text-6xl">
-            Stories from Berlin Houseware
+            Stories from Berlin Housewares
           </h1>
           <p className="mt-4 max-w-xl text-muted">
             Guides, edits, and inspiration on new and pre-loved homeware,
@@ -179,7 +179,7 @@ function FeaturedPost({article}: {article: JournalArticle}) {
           />
         ) : (
           <div className="grid h-full place-items-center text-brand-600">
-            <span className="text-lg font-bold lowercase">berlinhouseware</span>
+            <span className="text-lg font-bold lowercase">berlinhousewares</span>
           </div>
         )}
       </div>
@@ -241,7 +241,7 @@ function PostCard({
           />
         ) : (
           <div className="grid h-full place-items-center text-brand-600">
-            <span className="text-sm font-bold lowercase">berlinhouseware</span>
+            <span className="text-sm font-bold lowercase">berlinhousewares</span>
           </div>
         )}
       </div>

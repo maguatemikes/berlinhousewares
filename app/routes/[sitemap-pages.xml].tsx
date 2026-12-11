@@ -12,7 +12,21 @@ import {getSellerDirectory} from '~/lib/sellers.server';
  */
 
 // Static custom routes not covered by Shopify's content sitemap.
-const STATIC_PATHS = ['/', '/consign', '/sellers', '/collections/all', '/pages/about'];
+// `/pages/berlin-nj` and the market directory are left out on purpose until
+// their placeholder phone number and hours are replaced with confirmed ones.
+const STATIC_PATHS = [
+  '/',
+  '/consign',
+  '/sellers',
+  '/collections',
+  '/collections/all',
+  '/pages/about',
+  '/faq',
+  '/handmade-crafts',
+  '/custom-made-to-order',
+  '/local-home-services',
+  '/blogs',
+];
 
 export async function loader({
   request,

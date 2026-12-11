@@ -336,7 +336,7 @@ export function ErrorBoundary() {
           to="/"
           className="mb-10 text-xl font-extrabold lowercase tracking-tight text-ink"
         >
-          berlin<span className="text-brand-600">houseware</span>
+          berlin<span className="text-brand-600">housewares</span>
         </Link>
 
         <span className="eyebrow text-brand-700">Error {errorStatus}</span>

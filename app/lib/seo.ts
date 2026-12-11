@@ -50,7 +50,7 @@ export function socialMeta({
 }) {
   return [
     {property: 'og:type', content: type},
-    {property: 'og:site_name', content: 'Berlin Houseware'},
+    {property: 'og:site_name', content: 'Berlin Housewares'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: description},
     ...(url ? [{property: 'og:url', content: url}] : []),

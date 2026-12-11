@@ -10,7 +10,7 @@ import {
 
 export const meta: Route.MetaFunction = () => {
   return [
-    {title: 'Cart — Berlin Houseware'},
+    {title: 'Cart — Berlin Housewares'},
     {name: 'robots', content: 'noindex,nofollow'},
   ];
 };

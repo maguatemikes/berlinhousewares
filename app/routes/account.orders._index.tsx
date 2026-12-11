@@ -38,7 +38,7 @@ type OrdersLoaderData = {
 };
 
 export const meta: Route.MetaFunction = () => [
-  {title: 'Account overview — Berlin Houseware'},
+  {title: 'Account overview — Berlin Housewares'},
   {name: 'robots', content: 'noindex,nofollow'},
 ];
 

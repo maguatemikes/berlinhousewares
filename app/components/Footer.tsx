@@ -50,7 +50,7 @@ export function Footer({
           {/* Brand */}
           <div className="md:col-span-2 lg:col-span-2">
             <span className="text-2xl font-extrabold lowercase tracking-tight text-white">
-              berlin<span className="text-brand-400">houseware</span>
+              berlin<span className="text-brand-400">housewares</span>
             </span>
             <p className="mt-4 max-w-xs text-sm text-white/60">
               An Etsy-meets-Amazon marketplace at the Berlin Farmers Market (41
