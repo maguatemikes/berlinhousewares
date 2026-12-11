@@ -293,43 +293,43 @@ type HeroCard = {
   img: string;
 };
 
-/** Broad, recognizable category product photos (hot-linked stock imagery) for
- *  the decorative phone mock-up — deliberately NOT the real catalog, so the
- *  hero reads as a generic storefront. Clean white-ground shots across the
- *  headline categories; cohesive regardless of the live inventory. */
-const heroImg = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?w=480&q=75&auto=format`;
+/** Broad, recognizable category product photos (stock imagery, bundled in
+ *  `public/hero-slides/` — 480px WebP) for the decorative phone mock-up —
+ *  deliberately NOT the real catalog, so the hero reads as a generic
+ *  storefront. Clean white-ground shots across the headline categories;
+ *  cohesive regardless of the live inventory. */
+const heroImg = (name: string) => `/hero-slides/${name}.webp`;
 
 const HERO_CARDS: HeroCard[] = [
   {
     category: 'Footwear',
     title: 'Sneakers',
-    img: heroImg('1600185365926-3a2ce3cdb9eb'),
+    img: heroImg('sneakers'),
   },
   {
     category: 'Accessories',
     title: 'Baseball Cap',
-    img: heroImg('1588850561407-ed78c282e89b'),
+    img: heroImg('baseball-cap'),
   },
   {
     category: 'Apparel',
     title: 'T‑Shirt',
-    img: heroImg('1620799139507-2a76f79a2f4d'),
+    img: heroImg('t-shirt'),
   },
   {
     category: 'Footwear',
     title: 'Running Shoes',
-    img: heroImg('1491553895911-0055eca6402d'),
+    img: heroImg('running-shoes'),
   },
   {
     category: 'Accessories',
     title: 'Dad Cap',
-    img: heroImg('1521369909029-2afed882baee'),
+    img: heroImg('dad-cap'),
   },
   {
     category: 'Footwear',
     title: 'Court Sneakers',
-    img: heroImg('1595950653106-6c9ebd614d3a'),
+    img: heroImg('court-sneakers'),
   },
 ];
 
@@ -1091,32 +1091,38 @@ function Pillars() {
 /* -------------------------------------------------------------------------- */
 /* Featured offerings — four ways to shop                                       */
 /* -------------------------------------------------------------------------- */
-const OFFERINGS: Array<{name: string; blurb: string; to: string}> = [
-  {
-    name: 'Everyday Housewares',
-    blurb:
-      'Kitchen essentials, home decor, and practical finds from Berlin vendors — ready for same-day market pickup or fast shipping.',
-    to: '/collections/all',
-  },
-  {
-    name: 'Handmade & Crafts',
-    blurb:
-      'Handmade gifts, custom woodwork, and artisan decor — one-of-a-kind pieces made by local creators right here in Berlin, NJ.',
-    to: '/handmade-crafts',
-  },
-  {
-    name: 'Custom & Made-to-Order',
-    blurb:
-      'Work directly with local makers for personalized gifts, custom sizes, and bespoke builds — without big-box markups.',
-    to: '/custom-made-to-order',
-  },
-  {
-    name: 'Local Home Services',
-    blurb:
-      'Hire vetted local pros in Berlin, Voorhees, Clementon, and Atco for custom installs, furniture assembly, repairs, and home projects.',
-    to: '/local-home-services',
-  },
-];
+// Tile photos are bundled in `public/offerings/` (800px WebP stock imagery).
+const OFFERINGS: Array<{name: string; blurb: string; to: string; img: string}> =
+  [
+    {
+      name: 'Everyday Housewares',
+      blurb:
+        'Kitchen essentials, home decor, and practical finds from Berlin vendors — ready for same-day market pickup or fast shipping.',
+      to: '/collections/all',
+      img: '/offerings/everyday-housewares.webp',
+    },
+    {
+      name: 'Handmade & Crafts',
+      blurb:
+        'Handmade gifts, custom woodwork, and artisan decor — one-of-a-kind pieces made by local creators right here in Berlin, NJ.',
+      to: '/handmade-crafts',
+      img: '/offerings/handmade-crafts.webp',
+    },
+    {
+      name: 'Custom & Made-to-Order',
+      blurb:
+        'Work directly with local makers for personalized gifts, custom sizes, and bespoke builds — without big-box markups.',
+      to: '/custom-made-to-order',
+      img: '/offerings/custom-made-to-order.webp',
+    },
+    {
+      name: 'Local Home Services',
+      blurb:
+        'Hire vetted local pros in Berlin, Voorhees, Clementon, and Atco for custom installs, furniture assembly, repairs, and home projects.',
+      to: '/local-home-services',
+      img: '/offerings/local-home-services.webp',
+    },
+  ];
 
 function FeaturedOfferings() {
   return (
@@ -1130,8 +1136,17 @@ function FeaturedOfferings() {
             prefetch="intent"
             className="group relative flex min-h-[12rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink p-5 lg:min-h-[14rem]"
           >
+            {/* Branded gradient stays underneath as the fallback if the photo
+                fails to load; the scrim keeps the white copy readable. */}
             <div className="absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-800 to-ink" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+            <img
+              src={o.img}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/60 to-black/35" />
             <div className="relative">
               <h3 className="text-base font-semibold uppercase leading-tight tracking-[0.02em] text-white md:text-lg">
                 {o.name}
