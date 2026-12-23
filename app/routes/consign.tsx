@@ -90,8 +90,8 @@ const LOCATIONS: Array<{
   {
     name: 'Berlin Housewares',
     address: ['41 Clementon Rd', 'Berlin, NJ 08009'],
-    // ⚠️ TODO: confirm real opening hours (placeholder below).
-    hours: '[Add opening hours]',
+    // Regular hours as listed on the Google Business Profile (read 2026-12-22).
+    hours: 'Mon–Wed 10 AM – 6 PM · Thu–Sat 9 AM – 6:30 PM · Sun 9 AM – 5:30 PM',
     dropOff: true,
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=41+Clementon+Rd%2C+Berlin%2C+NJ+08009',

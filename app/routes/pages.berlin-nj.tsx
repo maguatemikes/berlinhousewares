@@ -25,20 +25,22 @@ const STORE = {
   region: 'NJ',
   postalCode: '08009',
   country: 'US',
-  phoneDisplay: '(856) 000-0000', // TODO: real phone
-  phoneE164: '+1-856-000-0000', // TODO: real phone
+  // Same number as the Google Business Profile — keep the two in sync.
+  phoneDisplay: '(856) 767-3070',
+  phoneE164: '+1-856-767-3070',
   pickupReady: 'Usually ready in 24 hours',
-  // TODO: confirm real opening hours
+  // Regular hours as listed on the Google Business Profile (read 2026-12-22) —
+  // keep the two in sync.
   hours: [
-    {days: 'Mon–Fri', time: '10:00 AM – 6:00 PM'},
-    {days: 'Saturday', time: '10:00 AM – 5:00 PM'},
-    {days: 'Sunday', time: '11:00 AM – 4:00 PM'},
+    {days: 'Mon–Wed', time: '10:00 AM – 6:00 PM'},
+    {days: 'Thu–Sat', time: '9:00 AM – 6:30 PM'},
+    {days: 'Sunday', time: '9:00 AM – 5:30 PM'},
   ],
   // schema.org openingHoursSpecification form
   hoursSpec: [
-    {days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], open: '10:00', close: '18:00'},
-    {days: ['Saturday'], open: '10:00', close: '17:00'},
-    {days: ['Sunday'], open: '11:00', close: '16:00'},
+    {days: ['Monday', 'Tuesday', 'Wednesday'], open: '10:00', close: '18:00'},
+    {days: ['Thursday', 'Friday', 'Saturday'], open: '09:00', close: '18:30'},
+    {days: ['Sunday'], open: '09:00', close: '17:30'},
   ],
   areasServed: [
     'Berlin',
