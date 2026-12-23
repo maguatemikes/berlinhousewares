@@ -40,9 +40,19 @@ export default function LocalHomeServices() {
         </>
       }
       intro="Hire vetted local professionals in Berlin, Voorhees, Clementon, and Atco for custom installations, furniture assembly, repairs, and home projects. Book directly with trusted neighbors — no big-box middleman."
+      image={{
+        src: '/offerings/local-home-services.webp',
+        alt: 'A tradesperson drilling a fitting into the wall of a house',
+      }}
       products={products}
       fallback={fallback}
       fallbackNote="Showing recent listings while local service pros come online."
+      // Services have no price to add to a cart, so the main action is a call.
+      // Same number as the store page (pages.berlin-nj) — keep them in sync.
+      primaryAction={{
+        label: 'Call for a local quote · (856) 767-3070',
+        href: 'tel:+18567673070',
+      }}
       secondary={[
         {label: 'Custom & Made-to-Order', to: '/custom-made-to-order'},
         {label: 'Meet the Makers', to: '/sellers'},

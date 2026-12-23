@@ -17,6 +17,7 @@ export type CategoryGridProduct = {
   handle: string;
   title: string;
   vendor: string;
+  description: string;
   featuredImage: {
     id: string;
     altText: string | null;
@@ -46,6 +47,7 @@ const CATEGORY_GRID_PRODUCT_FRAGMENT = `#graphql
     handle
     title
     vendor
+    description
     featuredImage {
       id
       altText
@@ -113,33 +115,45 @@ const RECENT_PRODUCTS_QUERY = `#graphql
 
 type ProductsResult = {products: {nodes: CategoryGridProduct[]} | null};
 
+/**
+ * Products for a local category page: those matching `query`, or recent
+ * arrivals when nothing matches. With `fill`, a short list of matches is topped
+ * up with recent arrivals (matches first) so the page has `first` products —
+ * `fallback` is then true, because some of what is shown is not a match.
+ */
 export async function loadCategoryProducts(
   storefront: Storefront,
   query: string,
   first = 12,
+  {fill = false}: {fill?: boolean} = {},
 ): Promise<{products: CategoryGridProduct[]; fallback: boolean}> {
-  let nodes: CategoryGridProduct[] = [];
+  let matches: CategoryGridProduct[] = [];
   try {
     const data = (await storefront.query(CATEGORY_PRODUCTS_QUERY, {
       variables: {query, first},
       cache: storefront.CacheShort(),
     })) as unknown as ProductsResult;
-    nodes = data?.products?.nodes ?? [];
+    matches = data?.products?.nodes ?? [];
   } catch {
-    nodes = [];
+    matches = [];
   }
-  if (nodes.length) return {products: nodes, fallback: false};
+  if (matches.length >= first || (matches.length && !fill)) {
+    return {products: matches, fallback: false};
+  }
 
-  // Nothing matched (or no tagged listings yet) — show recent arrivals so the
-  // page never looks empty.
+  // Nothing matched (or too few, or no tagged listings yet) — show recent
+  // arrivals so the page never looks empty.
+  let recent: CategoryGridProduct[] = [];
   try {
     const data = (await storefront.query(RECENT_PRODUCTS_QUERY, {
       variables: {first},
       cache: storefront.CacheShort(),
     })) as unknown as ProductsResult;
-    nodes = data?.products?.nodes ?? [];
+    recent = data?.products?.nodes ?? [];
   } catch {
-    nodes = [];
+    recent = [];
   }
-  return {products: nodes, fallback: true};
+  const seen = new Set(matches.map((p) => p.id));
+  const products = [...matches, ...recent.filter((p) => !seen.has(p.id))];
+  return {products: products.slice(0, first), fallback: true};
 }

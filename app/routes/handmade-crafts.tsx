@@ -22,7 +22,13 @@ export const meta: Route.MetaFunction = ({matches}) => {
 };
 
 export async function loader({context}: Route.LoaderArgs) {
-  return await loadCategoryProducts(context.storefront, 'handmade OR artisan');
+  // 5 guide finds + 8 for the grid below them.
+  return await loadCategoryProducts(
+    context.storefront,
+    'handmade OR artisan',
+    13,
+    {fill: true},
+  );
 }
 
 export default function HandmadeCrafts() {
@@ -37,9 +43,19 @@ export default function HandmadeCrafts() {
         </>
       }
       intro="Looking for handmade gifts, custom woodwork, or artisan decor in South Jersey? Browse one-of-a-kind pieces made by local creators right here in Berlin, NJ — pick up directly from the maker at the Berlin Farmers Market, or have it shipped."
+      image={{
+        src: '/offerings/handmade-crafts.webp',
+        alt: 'A potter shaping a clay cup on a wheel',
+      }}
       products={products}
       fallback={fallback}
       fallbackNote="Showing recent arrivals while local makers add their handmade listings."
+      guide={{
+        eyebrow: 'The local guide',
+        title: '5 Hidden-Gem Makers & Houseware Finds',
+        subtitle:
+          'at the Berlin Farmers Market you can order online for same-day pickup',
+      }}
       secondary={[
         {label: 'Custom & Made-to-Order', to: '/custom-made-to-order'},
         {label: 'Meet the Makers', to: '/sellers'},

@@ -40,6 +40,10 @@ export default function CustomMadeToOrder() {
         </>
       }
       intro="Work directly with local makers for personalized gifts, custom sizes, and bespoke builds — without big-box markups. Message the seller before ordering to discuss your project, then pick up at the Berlin Farmers Market or have it shipped."
+      image={{
+        src: '/offerings/custom-made-to-order.webp',
+        alt: 'A woodworker sawing a piece of timber by hand',
+      }}
       products={products}
       fallback={fallback}
       fallbackNote="Showing recent arrivals while local makers add their custom work."
