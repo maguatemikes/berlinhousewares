@@ -36,6 +36,11 @@ export default async function handleRequest(
       'https://connect.facebook.net',
       // Stape server-side GTM: the Data Tag's loader script (dtag/v9.js).
       'https://stapecdn.com',
+      // Stape Custom Loader: the web container is served from our tracking
+      // domain — `load.` (CDN) for most browsers, the bare host on Safari 16.4+
+      // with Cookie Keeper. googletagmanager.com stays for the fallback/Preview.
+      'https://tracking.berlinhousewares.com',
+      'https://load.tracking.berlinhousewares.com',
     ],
     // Hero phone's hot-linked stock imagery + Shopify CDN + the GA4/GTM/Meta
     // tracking pixels (Meta's fbevents fires a facebook.com/tr image GET).
@@ -113,9 +118,18 @@ export default async function handleRequest(
   // document.cookie. `append` (not `set`) so it rides alongside Hydrogen's
   // cart/session Set-Cookie headers already on responseHeaders, never clobbering
   // them. `Secure` only over https so local dev (http) still sets it.
+  //
+  // It is also the user identifier for Stape's Cookie Keeper, which wants the
+  // cookie extended on every visit: an existing ID is sent back unchanged with
+  // a fresh expiry, and a new one is minted only when there is none. A value we
+  // would not have written ourselves is left alone, never echoed or replaced.
   const cookieHeader = request.headers.get('cookie') || '';
-  if (!/(?:^|;\s*)_bh_eid=/.test(cookieHeader)) {
-    const eid = crypto.randomUUID();
+  const hasEid = /(?:^|;\s*)_bh_eid=/.test(cookieHeader);
+  const existingEid = /(?:^|;\s*)_bh_eid=([A-Za-z0-9._-]{1,48})(?:;|$)/.exec(
+    cookieHeader,
+  )?.[1];
+  if (existingEid || !hasEid) {
+    const eid = existingEid ?? crypto.randomUUID();
     const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
     responseHeaders.append(
       'Set-Cookie',
